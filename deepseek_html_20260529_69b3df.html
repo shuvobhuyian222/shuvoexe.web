@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <title>SHUVO EXE | Advanced Private Suite</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Inter', system-ui, -apple-system, 'Poppins', 'Orbitron', monospace;
+        }
+
+        body {
+            background: #05080f;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+            color: #eef5ff;
+            line-height: 1.5;
+        }
+
+        /* Animated Particles Background */
+        #particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .container {
+            position: relative;
+            z-index: 2;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1.5rem;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 1rem;
+            }
+        }
+
+        /* Hero Section */
+        .hero-section {
+            text-align: center;
+            margin: 1rem 0 2rem;
+            position: relative;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .glitch-text {
+            font-size: clamp(2.5rem, 8vw, 5rem);
+            font-weight: 900;
+            letter-spacing: 3px;
+            background: linear-gradient(135deg, #ffffff, #2b9eff, #00f2fe);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 20px rgba(0, 180, 255, 0.4);
+            animation: glitch 3s infinite, pulse 2s infinite;
+        }
+
+        @keyframes glitch {
+            0%, 100% { transform: skew(0deg, 0deg); opacity: 1; }
+            95% { transform: skew(0deg, 0deg); opacity: 1; }
+            96% { transform: skew(2deg, 1deg); opacity: 0.9; text-shadow: -2px 0 #ff00ff, 2px 0 #00ffff; }
+            97% { transform: skew(-1deg, -0.5deg); opacity: 0.95; }
+            98% { transform: skew(0deg, 0deg); opacity: 1; }
+        }
+
+        @keyframes pulse {
+            0%, 100% { text-shadow: 0 0 10px rgba(0, 180, 255, 0.3); }
+            50% { text-shadow: 0 0 30px rgba(0, 180, 255, 0.7); }
+        }
+
+        .badge {
+            display: inline-block;
+            background: rgba(0, 200, 255, 0.1);
+            border: 1px solid #0ff;
+            border-radius: 40px;
+            padding: 0.4rem 1.2rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #0ff;
+            letter-spacing: 1px;
+            margin-top: 1rem;
+            backdrop-filter: blur(5px);
+            animation: borderPulse 2s infinite;
+        }
+
+        @keyframes borderPulse {
+            0%, 100% { border-color: #0ff; box-shadow: 0 0 5px #0ff; }
+            50% { border-color: #f0f; box-shadow: 0 0 15px #f0f; }
+        }
+
+        .status-bar {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin: 1.5rem auto;
+            font-size: 0.75rem;
+            background: rgba(0, 20, 40, 0.6);
+            backdrop-filter: blur(12px);
+            padding: 0.7rem 1.5rem;
+            border-radius: 60px;
+            width: fit-content;
+            border: 1px solid rgba(0, 255, 255, 0.3);
+            font-weight: 500;
+            animation: fadeInUp 0.6s ease-out 0.2s backwards;
+        }
+
+        @media (max-width: 560px) {
+            .status-bar {
+                gap: 0.8rem;
+                font-size: 0.65rem;
+                padding: 0.5rem 1rem;
+            }
+        }
+
+        .status-dot {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            background: #0f0;
+            border-radius: 50%;
+            box-shadow: 0 0 8px #0f0;
+            margin-right: 6px;
+            animation: blink 1.5s infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.4; transform: scale(0.8); }
+        }
+
+        .features-highlight {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1.2rem;
+            background: rgba(0, 30, 60, 0.4);
+            backdrop-filter: blur(8px);
+            border-radius: 50px;
+            padding: 1rem 1.5rem;
+            margin: 1.5rem 0;
+            border: 1px solid rgba(0, 200, 255, 0.3);
+            animation: fadeInUp 0.6s ease-out 0.4s backwards;
+        }
+
+        .highlight-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 600;
+            font-size: 0.8rem;
+            color: #bbf0ff;
+            transition: all 0.3s;
+        }
+
+        .highlight-item:hover {
+            color: #0ff;
+            transform: scale(1.05);
+            text-shadow: 0 0 8px #0ff;
+        }
+
+        /* Discord Section */
+        .discord-section {
+            text-align: center;
+            background: linear-gradient(115deg, #0a0f1f, #07111f);
+            margin: 2rem 0;
+            padding: 1.8rem;
+            border-radius: 48px;
+            border: 1px solid #2b6e9f;
+            box-shadow: 0 8px 32px rgba(0, 100, 255, 0.1);
+            animation: fadeInUp 0.6s ease-out 0.6s backwards;
+            transition: all 0.3s;
+        }
+
+        .discord-section:hover {
+            border-color: #5865f2;
+            box-shadow: 0 8px 40px rgba(88, 101, 242, 0.3);
+        }
+
+        .discord-btn {
+            background: linear-gradient(135deg, #5865f2, #4752c4);
+            border: none;
+            padding: 0.8rem 2rem;
+            border-radius: 60px;
+            font-weight: bold;
+            font-size: 1rem;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 5px 20px #5865f280;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        @media (max-width: 480px) {
+            .discord-btn {
+                padding: 0.7rem 1.5rem;
+                font-size: 0.9rem;
+            }
+        }
+
+        .discord-btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .discord-btn:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .discord-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 28px #5865f2c0;
+            background: linear-gradient(135deg, #6c7aff, #5865f2);
+        }
+
+        /* Systems Title */
+        .systems-title {
+            text-align: center;
+            font-size: clamp(1.2rem, 4vw, 1.5rem);
+            font-weight: 600;
+            letter-spacing: 2px;
+            margin: 2rem 0 1.5rem;
+            color: #5f9eff;
+            border-top: 1px solid #1e4970;
+            padding-top: 1.5rem;
+            text-transform: uppercase;
+            animation: fadeInUp 0.6s ease-out 0.8s backwards;
+        }
+
+        /* Card Grid - Responsive */
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin: 1.5rem 0;
+        }
+
+        @media (max-width: 640px) {
+            .feature-grid {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+        }
+
+        .feature-card {
+            background: rgba(8, 18, 32, 0.65);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(0, 200, 255, 0.25);
+            border-radius: 28px;
+            padding: 1.8rem 1.5rem;
+            transition: all 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            animation: cardFloat 0.6s ease-out backwards;
+            animation-delay: calc(0.1s * var(--i, 0));
+        }
+
+        @keyframes cardFloat {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .feature-card:nth-child(1) { --i: 1; }
+        .feature-card:nth-child(2) { --i: 2; }
+        .feature-card:nth-child(3) { --i: 3; }
+        .feature-card:nth-child(4) { --i: 4; }
+        .feature-card:nth-child(5) { --i: 5; }
+        .feature-card:nth-child(6) { --i: 6; }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(0, 200, 255, 0.08), transparent);
+            transform: rotate(45deg);
+            transition: all 0.6s;
+            opacity: 0;
+        }
+
+        .feature-card:hover::before {
+            opacity: 1;
+            animation: shine 0.8s;
+        }
+
+        @keyframes shine {
+            0% { transform: translateX(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) rotate(45deg); }
+        }
+
+        .feature-card:hover {
+            border-color: #0ff;
+            transform: translateY(-8px) scale(1.01);
+            background: rgba(10, 30, 55, 0.9);
+            box-shadow: 0 20px 35px -12px rgba(0, 180, 255, 0.4);
+        }
+
+        .card-icon {
+            font-size: 2.8rem;
+            margin-bottom: 0.8rem;
+            transition: transform 0.3s;
+        }
+
+        .feature-card:hover .card-icon {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .feature-title {
+            font-size: clamp(1.3rem, 5vw, 1.7rem);
+            font-weight: 800;
+            margin: 0.5rem 0;
+            background: linear-gradient(145deg, #ffffff, #5bc0ff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: -0.5px;
+        }
+
+        .feature-desc {
+            font-size: 0.8rem;
+            color: #b0d4ff;
+            margin: 0.5rem 0 1.2rem;
+            font-weight: 400;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .explore-link {
+            display: inline-block;
+            background: rgba(0, 150, 255, 0.15);
+            border: 1px solid #2f8eff;
+            padding: 0.55rem 1.8rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.85rem;
+            color: #a0dcff;
+            transition: all 0.3s;
+            backdrop-filter: blur(4px);
+        }
+
+        .explore-link:hover {
+            background: #2f8eff;
+            color: #0a0f1a;
+            box-shadow: 0 0 20px #2f8eff;
+            border-color: #ffffff;
+            transform: translateX(5px);
+        }
+
+        /* CONTACT SECTION - NEW */
+        .contact-section {
+            text-align: center;
+            background: linear-gradient(115deg, #0a0f1f, #07111f);
+            margin: 2rem 0;
+            padding: 1.8rem;
+            border-radius: 48px;
+            border: 1px solid #2b6e9f;
+            box-shadow: 0 8px 32px rgba(0, 100, 255, 0.1);
+            animation: fadeInUp 0.6s ease-out 0.9s backwards;
+            transition: all 0.3s;
+        }
+
+        .contact-section:hover {
+            border-color: #25D366;
+            box-shadow: 0 8px 40px rgba(37, 211, 102, 0.2);
+        }
+
+        .contact-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #ffffff, #25D366);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .whatsapp-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background: linear-gradient(135deg, #25D366, #128C7E);
+            border: none;
+            padding: 0.9rem 2.5rem;
+            border-radius: 60px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 5px 20px #25D36680;
+            margin: 0.8rem 0;
+        }
+
+        .whatsapp-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 28px #25D366c0;
+            background: linear-gradient(135deg, #34eb7a, #0f9d8b);
+        }
+
+        .contact-number {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #25D366;
+            letter-spacing: 1px;
+            margin: 0.5rem 0;
+        }
+
+        .contact-note {
+            font-size: 0.75rem;
+            opacity: 0.7;
+            margin-top: 0.5rem;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 1.5rem;
+            font-size: 0.7rem;
+            color: #4f7aa6;
+            border-top: 1px solid #15304d;
+            margin-top: 2.5rem;
+            animation: fadeInUp 0.6s ease-out 1s backwards;
+        }
+
+        @media (max-width: 480px) {
+            .feature-card {
+                padding: 1.3rem;
+            }
+            .card-icon {
+                font-size: 2.2rem;
+            }
+            .whatsapp-btn {
+                padding: 0.7rem 1.8rem;
+                font-size: 0.9rem;
+            }
+            .contact-number {
+                font-size: 1rem;
+            }
+            .contact-title {
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<canvas id="particles"></canvas>
+
+<div class="container">
+    <!-- HERO: SHUVO EXE -->
+    <div class="hero-section">
+        <h1 class="glitch-text">SHUVO EXE</h1>
+        <div class="badge">⚡ NEW CORE X2 ⚡</div>
+        <div class="status-bar">
+            <span>🟢 ALL SYSTEMS OPERATIONAL</span>
+            <span>🔧 99.99% UPTIME</span>
+            <span>🌐 GLOBAL NODES</span>
+        </div>
+        <p style="font-size: clamp(0.9rem, 4vw, 1.1rem); margin-top: 0.8rem; font-weight: 500; color:#b8e2ff;">◤ ADVANCED PRIVATE SUITE — SAFE • FAST • RELIABLE ◢</p>
+        
+        <div class="features-highlight">
+            <div class="highlight-item">⚡ LIGHTNING FAST</div>
+            <div class="highlight-item">🛡️ 100% SECURE</div>
+            <div class="highlight-item">♾️ LIFETIME NO-BAN</div>
+            <div class="highlight-item">🔄 24/7 UPDATES</div>
+        </div>
+    </div>
+
+    <!-- DISCORD SECTION -->
+    <div class="discord-section">
+        <button class="discord-btn" id="discordJoinBtn">
+            💬 JOIN SUPPORT DISCORD →
+        </button>
+        <p style="margin-top: 12px; font-size: 0.75rem; opacity: 0.8;">Support • Updates • Community</p>
+    </div>
+
+    <!-- AVAILABLE SYSTEMS -->
+    <div class="systems-title">
+        // AVAILABLE 06 SYSTEMS \\
+    </div>
+
+    <!-- 6 FEATURE CARDS -->
+    <div class="feature-grid">
+        <div class="feature-card">
+            <div class="card-icon">🖥️</div>
+            <div class="feature-title">FREE PANEL</div>
+            <div class="feature-desc">NEW PC PANEL UPDATED 0805</div>
+            <a href="#" class="explore-link">EXPLORE →</a>
+        </div>
+        <div class="feature-card">
+            <div class="card-icon">🔓</div>
+            <div class="feature-title">FREE BYPASS</div>
+            <div class="feature-desc">PREMIUM • FAST • RELIABLE</div>
+            <a href="#" class="explore-link">EXPLORE →</a>
+        </div>
+        <div class="feature-card">
+            <div class="card-icon">🎮</div>
+            <div class="feature-title">EMULATOR</div>
+            <div class="feature-desc">WORKING ENHANCER</div>
+            <a href="#" class="explore-link">EXPLORE →</a>
+        </div>
+        <div class="feature-card">
+            <div class="card-icon">🔥</div>
+            <div class="feature-title">FREE FIRE APK</div>
+            <div class="feature-desc">DOWNLOAD LATEST APK</div>
+            <a href="#" class="explore-link">EXPLORE →</a>
+        </div>
+        <div class="feature-card">
+            <div class="card-icon">🎯</div>
+            <div class="feature-title">AIMDOT PRO FREE</div>
+            <div class="feature-desc">PREMIUM • FAST • RELIABLE</div>
+            <a href="#" class="explore-link">EXPLORE →</a>
+        </div>
+        <div class="feature-card">
+            <div class="card-icon">🛠️</div>
+            <div class="feature-title">ERROR FIX</div>
+            <div class="feature-desc">ALL ERROR ISSUE FIX</div>
+            <a href="#" class="explore-link">EXPLORE →</a>
+        </div>
+    </div>
+
+    <!-- NEW CONTACT SECTION - WHATSAPP -->
+    <div class="contact-section">
+        <div class="contact-title">📞 CONTACT US</div>
+        <button class="whatsapp-btn" id="whatsappBtn">
+            💬 WhatsApp Support →
+        </button>
+        <div class="contact-number">+88 01823930222</div>
+        <div class="contact-note">Click the button to chat on WhatsApp | 24/7 Support Available</div>
+    </div>
+
+    <div style="text-align: center; background: rgba(0, 150, 255, 0.05); border-radius: 40px; padding: 0.8rem; margin-top: 1rem; border: 1px solid #1e5780;">
+        🔥 <strong>SHUVO EXE</strong> — FULL PRIVATE TOOLKIT | NO RESTRICTIONS
+    </div>
+</div>
+
+<footer class="footer">
+    <p>© 2026 SHUVO EXE — PREMIUM TOOLS LAB | VERSION: CORE X2</p>
+    <p>⚠️ EDUCATIONAL & RESEARCH PURPOSE ONLY. USE RESPONSIBLY.</p>
+</footer>
+
+<script>
+    // DISCORD LINK
+    const discordBtn = document.getElementById('discordJoinBtn');
+    discordBtn.addEventListener('click', () => {
+        window.open('https://discord.gg/AkTmSDRnk', '_blank');
+    });
+
+    // WHATSAPP CONTACT
+    const whatsappBtn = document.getElementById('whatsappBtn');
+    whatsappBtn.addEventListener('click', () => {
+        window.open('https://wa.me/8801823930222', '_blank');
+    });
+
+    // EXPLORE BUTTONS
+    const allExploreBtns = document.querySelectorAll('.explore-link');
+    allExploreBtns.forEach(btn => {
+        btn.addEventListener('click', (e) => {
+            e.preventDefault();
+            alert('🔧 SHUVO EXE tools will be unlocked soon. Join Discord for updates!');
+        });
+    });
+
+    // PARTICLE BACKGROUND ANIMATION
+    const canvas = document.getElementById('particles');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+    let animationId;
+
+    function resizeCanvas() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+    }
+
+    function initParticles() {
+        const particleCount = Math.min(80, Math.floor(window.innerWidth / 15));
+        particles = [];
+        for (let i = 0; i < particleCount; i++) {
+            particles.push({
+                x: Math.random() * canvas.width,
+                y: Math.random() * canvas.height,
+                radius: Math.random() * 2 + 1,
+                speedX: (Math.random() - 0.5) * 0.5,
+                speedY: (Math.random() - 0.5) * 0.3,
+                opacity: Math.random() * 0.5 + 0.2,
+                color: `rgba(0, ${150 + Math.random() * 105}, 255, ${Math.random() * 0.5 + 0.2})`
+            });
+        }
+    }
+
+    function drawParticles() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        for (let p of particles) {
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+            ctx.fillStyle = p.color;
+            ctx.fill();
+            
+            p.x += p.speedX;
+            p.y += p.speedY;
+            
+            if (p.x < 0) p.x = canvas.width;
+            if (p.x > canvas.width) p.x = 0;
+            if (p.y < 0) p.y = canvas.height;
+            if (p.y > canvas.height) p.y = 0;
+        }
+        animationId = requestAnimationFrame(drawParticles);
+    }
+
+    window.addEventListener('resize', () => {
+        resizeCanvas();
+        initParticles();
+    });
+
+    resizeCanvas();
+    initParticles();
+    drawParticles();
+</script>
+</body>
+</html>
